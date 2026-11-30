@@ -48,6 +48,7 @@ Single file `index.html` with inline CSS and JS. Only external resource: Google 
 Data lives in JS near the top of the script:
 - `PRS` array: `{t: task id, c: category, n: title, pr: number|null}`. A `null` shows "PR link to add".
 - `INFO` object keyed by task id: `{f: lesson folder, o: focus}`. Feeds the "Task details" dropdown on each card and the VHS tape deck preview.
+- `REPOS` array: public GitHub repositories for `SwastikChamp` (`swastik-portfolio`, `ML-For-Beginners`, `nst_practise`, `Demo`), rendered into `#reposGrid` under `#prs`. Private repos are excluded so every link works in an incognito window.
 - Chatbot answers: array `E` inside the "portfolio assistant" IIFE. Each entry has `q` (suggested question), `k` (keywords), `a()` (answer as a string).
 - Derived values: `linked` (count of PRs with a number) drives the stats strip, progress bar, loader text and chatbot answer.
 

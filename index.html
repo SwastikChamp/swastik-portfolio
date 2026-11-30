@@ -776,6 +776,16 @@ button.chip[aria-pressed="true"]{background:var(--light);color:var(--bg);border-
 
         <div class="chips" id="flt" role="group" aria-label="Filter by lesson area" style="margin:1.2rem 0"></div>
         <div class="grid" id="grid"></div>
+
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px dashed var(--line)">
+          <div class="sec-kicker" style="margin-bottom:1.2rem">
+            <span class="ch">CH-02B // PUBLIC GITHUB REPOSITORIES</span>
+            <span>GITHUB.COM/SWASTIKCHAMP</span>
+          </div>
+          <h3 class="disp chroma" style="font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:400;margin:0 0 .5rem;color:var(--light)">GitHub repositories</h3>
+          <p class="lead" style="margin-bottom:1.2rem">All public repositories on <a href="https://github.com/SwastikChamp?tab=repositories" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">github.com/SwastikChamp</a>.</p>
+          <div class="grid" id="reposGrid"></div>
+        </div>
       </section>
 
       <section id="learned">
@@ -897,6 +907,12 @@ const INFO={
   "R37-T039":{f:"6-NLP/1-Introduction-to-NLP",o:"Evaluation experiment: three token budgets compared"},
   "R37-T040":{f:"1-Introduction/4-techniques-of-ML",o:"Three applied questions, each with an executable check"}
 };
+const REPOS=[
+  {n:"swastik-portfolio",lang:"HTML / CSS / JS",kind:"Source",d:"This static S&AI developer portfolio site.",u:"https://github.com/SwastikChamp/swastik-portfolio"},
+  {n:"ML-For-Beginners",lang:"Python / Notebooks",kind:"Course Fork",d:"Fork of S-AI-Projects/ML-For-Beginners housing branches student/e26b07f0623/R37-T031 to R37-T040.",u:"https://github.com/SwastikChamp/ML-For-Beginners"},
+  {n:"nst_practise",lang:"Python",kind:"Coursework",d:"Practice repository for S&AI class (bin, labs/lab06-os-and-filesystem, logbook).",u:"https://github.com/SwastikChamp/nst_practise"},
+  {n:"Demo",lang:"HTML / CSS / JS",kind:"Practice",d:"Practice web repository with early static portfolio HTML, CSS, and JS files.",u:"https://github.com/SwastikChamp/Demo"}
+];
 const inf=(p,k)=>(INFO[p.t]||{})[k]||"to add";
 const linked=PRS.filter(p=>p.pr).length;
 const $=s=>document.querySelector(s);
@@ -919,6 +935,17 @@ $("#grid").innerHTML=PRS.map((p,idx)=>`<article class="card rv" data-c="${p.c}" 
   </dl></details>
 </article>`).join("");
 $("#cnt").textContent=`${linked} OF ${PRS.length} PULL REQUEST LINKS ADDED // CLICK ANY TAPE OR USE ARROW KEYS`;
+
+// Render public GitHub repositories
+$("#reposGrid").innerHTML=REPOS.map(r=>`<article class="card rv">
+  <div class="top"><span class="id">${r.kind}</span><span class="cat">${r.lang}</span></div>
+  <h3>${r.n}</h3>
+  <p style="margin:0;color:var(--dim);font-size:.9rem">${r.d}</p>
+  <div class="meta">
+    <a class="pr" target="_blank" rel="noopener" href="${r.u}">Open repo &#8599;</a>
+    <span class="cat">PUBLIC</span>
+  </div>
+</article>`).join("");
 
 // Interactive tape deck
 let activeIdx=0;
@@ -1080,7 +1107,7 @@ function start(){
   const lk=PRS.filter(p=>p.pr);
   const E=[
     {q:"Who is Swastik Soni?",k:["who","about","introduce","swastik","soni","background","student"],a:()=>"Swastik Soni is a first-year student at Newton School of Technology (NST ADYPU), ID e26b07f0623, GitHub: SwastikChamp. For the S&AI course, Swastik extended lessons in the open-source ML-For-Beginners repository with small, tested Python examples, each sent as its own pull request."},
-    {q:"What has Swastik built?",k:["built","build","project","made","lab","tasks","created"],a:()=>"Ten S&AI tasks (R37-T031 to R37-T040). They are small Python labs on topics like confusion matrices, K-Means assignment, token budgets, MAE and RMSE, and a risk-scenario rubric checker. Each has code, tests and a README, and its own pull request."},
+    {q:"What has Swastik built?",k:["built","build","project","projects","repo","repos","repositories","made","lab","tasks","created"],a:()=>"Ten S&AI pull requests (R37-T031 to R37-T040) on S-AI-Projects/ML-For-Beginners, plus four public repositories on GitHub: swastik-portfolio, ML-For-Beginners (fork), nst_practise (Python S&AI class practice), and Demo (HTML/CSS/JS practice)."},
     {q:"Which tools and skills?",k:["skill","tool","tech","stack","language","python","git","know"],a:()=>"Python 3 and unittest for code and tests. Git branches, forks, pull requests, the GitHub CLI, the terminal and VS Code for workflow. Markdown for documentation."},
     {q:"Where are the pull requests?",k:["pull","pr","prs","link","repo","contribution","where"],a:()=>lk.length?`${lk.length} of ${PRS.length} are linked on this page: `+lk.map(p=>`<a target="_blank" rel="noopener" href="${REPO+p.pr}">${p.t} (#${p.pr})</a>`).join(", ")+".":"No pull request links have been added yet."},
     {q:"How does Swastik work?",k:["workflow","process","approach","method","how"],a:()=>"Read the task and lesson, make a branch per task, write code, tests and a README, save evidence from a passing and a deliberately failing run, then push to a fork and open a pull request."},
