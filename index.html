@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swastik Soni | S&amp;AI Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#08090C;--surf:#111318;--surf2:#161922;--tx:#FFFFFF;--tx2:#A1A1AA;--cy:#00E5FF;--bl:#70A5FF;--gr:#00FF66;--pu:#A855F7;--ln:rgba(255,255,255,.1);
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Chakra Petch",system-ui,sans-serif;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav{position:relative;z-index:2}
+a{color:var(--cy)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(8,9,12,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
+nav a{color:var(--tx2);text-decoration:none;font-size:.9rem}nav a:hover{color:var(--cy)}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:rgba(8,9,12,.7);backdrop-filter:blur(16px);z-index:10}
+section{max-width:1040px;margin:0 auto;padding:5rem 1.25rem;position:relative}
+.kj{position:absolute;right:0;top:2rem;font-size:clamp(4rem,14vw,10rem);color:rgba(112,165,255,.06);font-weight:700;pointer-events:none;user-select:none;line-height:1}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:1;margin:.2em 0;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--cy),var(--bl) 60%,var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 1.5rem}
+.tag{color:var(--tx2);min-height:1.6em}.tag i{display:inline-block;width:.6ch;height:1.1em;background:var(--cy);vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.glass{background:rgba(22,25,34,.6);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--ln);border-radius:14px}
+.hero{min-height:88vh;display:grid;align-content:center;gap:2rem}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap}.chip{padding:.3rem .8rem;border:1px solid var(--ln);border-radius:99px;color:var(--tx2);font-size:.85rem}
+.term{padding:1rem 1.2rem;font-size:.85rem;max-width:640px;min-height:10.5rem}
+.term b{color:var(--gr);font-weight:600}.term u{color:var(--tx2);text-decoration:none}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:8px;border:1px solid var(--cy);color:var(--cy);text-decoration:none;background:rgba(0,229,255,.06)}
+.btn:hover{background:rgba(0,229,255,.18);box-shadow:0 0 24px rgba(0,229,255,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.card{padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;transition:transform .2s,border-color .2s;transform-style:preserve-3d}
+.card:hover{border-color:rgba(0,229,255,.5)}
+.card .id{color:var(--cy);font-size:.8rem}.card h3{margin:0;font-size:1.05rem;line-height:1.3}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:.8rem}
+.cat{color:var(--pu)}.st{color:var(--gr)}.pend{color:var(--tx2)}
+.card a.pr{color:var(--tx);text-decoration:none;border-bottom:1px solid var(--cy)}
+.bar{height:6px;border-radius:9px;background:var(--surf);overflow:hidden;margin-top:1rem}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.two .glass{padding:1.2rem}.two h3{margin:.2rem 0 .5rem;color:var(--bl)}.two p{margin:0;color:var(--tx2)}
+ol.flow{list-style:none;padding:0;margin:0;display:grid;gap:.8rem;border-left:2px solid var(--ln);padding-left:1.2rem}
+ol.flow li{position:relative;color:var(--tx2)}ol.flow li::before{content:"";position:absolute;left:-1.6rem;top:.55em;width:.6rem;height:.6rem;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+ol.flow b{color:var(--tx)}
+footer{text-align:center;color:var(--tx2);padding:3rem 1rem;font-size:.85rem;position:relative;z-index:2}
+#boot{position:fixed;inset:0;background:var(--bg);z-index:50;display:grid;place-items:center;padding:1.5rem;transition:opacity .8s,visibility .8s}
+#boot.off{opacity:0;visibility:hidden}
+#boot .box{width:min(640px,100%);font-size:.85rem}
+#boot pre{margin:0 0 1rem;min-height:9rem;white-space:pre-wrap;color:var(--gr)}
+.pg{height:4px;background:var(--surf2);border-radius:9px;overflow:hidden}.pg div{height:100%;width:0;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.row{display:flex;justify-content:space-between;margin-top:.7rem;color:var(--tx2)}
+#boot button{background:none;border:1px solid var(--ln);color:var(--tx2);border-radius:6px;padding:.2rem .7rem;cursor:pointer;font:inherit}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;max-width:780px}.stats .glass{padding:.9rem 1rem}.stats b{display:block;font-size:2.2rem;line-height:1.1;color:var(--cy)}.stats span{color:var(--tx2);font-size:.8rem}
+button.chip{cursor:pointer;background:none;font:inherit;font-size:.85rem;color:var(--tx2)}button.chip[aria-pressed="true"]{border-color:var(--cy);color:var(--cy);box-shadow:0 0 14px rgba(0,229,255,.25)}
+.tb{margin-top:2.5rem}.tb h3{margin:1rem 0 .3rem;color:var(--bl);font-size:1rem}
+#sp{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cy),var(--pu));z-index:20}
+#cb{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;padding:.7rem 1.1rem;border-radius:99px;border:1px solid var(--cy);background:rgba(8,9,12,.85);color:var(--cy);cursor:pointer;font-size:.85rem;box-shadow:0 0 22px rgba(0,229,255,.25)}
+#cw{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(4.4rem + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 2rem));max-height:min(70vh,560px);display:flex;flex-direction:column;z-index:30;overflow:hidden}
+#cw[hidden]{display:none}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--ln)}.ch button{background:none;border:0;color:var(--tx2);font-size:1.3rem;cursor:pointer;line-height:1}
+#cl{overflow:auto;padding:.8rem;display:grid;gap:.5rem;align-content:start;flex:1;min-height:140px}
+.m{max-width:90%;padding:.5rem .8rem;border-radius:12px;font-size:.88rem;line-height:1.5}.m.b{background:var(--surf2)}.m.u{justify-self:end;background:rgba(0,229,255,.16)}
+#cq{padding:0 .8rem .6rem;gap:.4rem}#cq button.chip{font-size:.75rem;padding:.25rem .6rem;text-align:left}
+#cf{display:flex;gap:.5rem;padding:.6rem .8rem;border-top:1px solid var(--ln)}#cf input{flex:1;min-width:0;background:var(--surf);border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:.5rem .7rem;font:inherit;font-size:.88rem}#cf button{border:1px solid var(--cy);background:none;color:var(--cy);border-radius:8px;padding:0 .8rem;cursor:pointer;font:inherit}
+.dt{font-size:.8rem;color:var(--tx2)}.dt summary{cursor:pointer;color:var(--bl)}.dt dl{margin:.5rem 0 0;display:grid;gap:.1rem}.dt dt{color:var(--tx)}.dt dd{margin:0 0 .4rem;word-break:break-word}.dt code{color:var(--cy)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="boot" role="status" aria-live="polite"><div class="box mono"><pre id="bl"></pre><div class="pg"><div id="pb"></div></div><div class="row"><span id="pc">0%</span><button id="sk" type="button">Skip</button></div></div></div>
+<canvas id="fx" aria-hidden="true"></canvas><div id="sp" aria-hidden="true"></div>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#prs">Pull requests</a><a href="#learned">What I learned</a><a href="#workflow">How I work</a><a href="#reflect">Reflection</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="about" class="hero"><div class="kj" aria-hidden="true">開発者</div>
+<div><p class="mono" style="color:var(--cy);margin:0">e26b07f0623 &middot; Newton School of Technology (NST ADYPU)</p>
+<h1>Swastik <span>Soni</span></h1>
+<p class="tag mono"><span id="ty"></span><i></i></p>
+<div class="chips" style="margin:1rem 0"><span class="chip">First-year student</span><span class="chip">Python</span><span class="chip">Git &amp; GitHub</span><span class="chip">ML fundamentals</span><span class="chip">Testing</span></div>
+<p style="max-width:60ch;color:var(--tx2)">I’m a first-year student learning how real projects take contributions. For S&amp;AI I extended lessons in the open-source ML-For-Beginners course with small, tested examples, each one sent as its own pull request for review.</p>
+<p><a class="btn" href="#prs">See the pull requests</a> <a class="btn" style="border-color:var(--bl);color:var(--bl)" href="https://github.com/SwastikChamp" target="_blank" rel="noopener">GitHub profile</a></p></div>
+<div class="glass term mono" id="term" aria-label="Typical workflow"></div>
+<div class="stats"><div class="glass"><b data-n="10">0</b><span>S&amp;AI tasks assigned</span></div><div class="glass"><b data-n="linked">0</b><span>pull requests linked here</span></div><div class="glass"><b data-n="10">0</b><span>tested labs, Python standard library only</span></div><div class="glass"><b data-n="5">0</b><span>course areas touched</span></div></div></section>
+
+<section id="prs"><div class="kj" aria-hidden="true">貢献記録</div><h2>S&amp;AI pull requests</h2>
+<p style="color:var(--tx2);max-width:62ch">Ten tasks in <a href="https://github.com/S-AI-Projects/ML-For-Beginners" target="_blank" rel="noopener">S-AI-Projects/ML-For-Beginners</a>. Every card links to its pull request on GitHub; the code, tests and evidence live there.</p>
+<div class="bar" aria-hidden="true"><div id="bar"></div></div><p class="mono" id="cnt" style="color:var(--tx2);font-size:.85rem"></p>
+<div class="chips" id="flt" role="group" aria-label="Filter by lesson area" style="margin:1rem 0"></div><div class="grid" id="grid"></div></section>
+
+<section id="learned"><div class="kj" aria-hidden="true">学習</div><h2>What I learned</h2>
+<div class="two">
+<div class="glass rv"><h3>Classification metrics</h3><p>A confusion matrix counts four outcomes (TP, FN, FP, TN). Precision and recall come from those counts, and a zero denominator needs a stated policy.</p></div>
+<div class="glass rv"><h3>Clustering</h3><p>K-Means assigns each point to the nearest centroid. I implemented that step with squared distance, a first-centroid tie rule, and a callable interface.</p></div>
+<div class="glass rv"><h3>Regression error</h3><p>MAE and RMSE measure prediction error in the data’s own units. Bad input gets a clear error, and the next valid input works normally.</p></div>
+<div class="glass rv"><h3>NLP budgets</h3><p>A whitespace tokenizer is a teaching approximation. I tracked what is kept and removed under a token budget and compared three budgets.</p></div>
+<div class="glass rv"><h3>Testing habits</h3><p>Normal, boundary and invalid cases; invariants; before/after equivalence; and a deliberate failure to prove each test can fail.</p></div>
+<div class="glass rv"><h3>Honest limits</h3><p>Each example uses hand-written data, so every README states what it does not show about real models or services.</p></div>
+</div></section>
+
+<section id="workflow"><div class="kj" aria-hidden="true">手順</div><h2>How I work</h2>
+<ol class="flow">
+<li><b>Read the task and the lesson.</b> Find the one idea, and what the lesson leaves out.</li>
+<li><b>Branch per task.</b> Each task has its own branch so every pull request stays reviewable on its own.</li>
+<li><b>Code, tests, README.</b> Standard library only, with fixed fixtures.</li>
+<li><b>Save evidence.</b> Passing run, deliberately failing run, tool versions.</li>
+<li><b>Push to my fork, open the PR</b> against the organisation fork, and link the evidence.</li>
+</ol>
+<div class="tb"><h3>Languages and testing</h3><div class="chips"><span class="chip">Python 3</span><span class="chip">unittest</span><span class="chip">boundary and invalid-case tests</span><span class="chip">regression tests</span><span class="chip">invariants</span></div>
+<h3>Tools and workflow</h3><div class="chips"><span class="chip">Git branches</span><span class="chip">forks and pull requests</span><span class="chip">GitHub CLI</span><span class="chip">terminal</span><span class="chip">VS Code</span><span class="chip">Markdown docs</span></div>
+<h3>Concepts I’ve practised</h3><div class="chips"><span class="chip">confusion matrix</span><span class="chip">precision and recall</span><span class="chip">K-Means assignment</span><span class="chip">MAE and RMSE</span><span class="chip">token budgets</span><span class="chip">adapter interfaces</span></div></div></section>
+
+<section id="reflect"><div class="kj" aria-hidden="true">反省</div><h2>Reflection</h2>
+<div class="two">
+<div class="glass rv"><h3>The push that was refused</h3><p>My first push to the organisation repo returned a 403. I learned the fork-and-pull-request route and why contributors don’t get direct write access.</p></div>
+<div class="glass rv"><h3>Files that should not be committed</h3><p>Compiled cache folders and an accidental edit appeared in my working tree. I now check <span class="mono">git status</span> and add files by name.</p></div>
+<div class="glass rv"><h3>Keeping tasks separate</h3><p>I started one task on another task’s branch. Switching branches kept each pull request focused on a single change.</p></div>
+</div></section>
+
+<section id="contact"><div class="kj" aria-hidden="true">連絡</div><h2>Contact</h2>
+<p><a class="btn" href="https://github.com/SwastikChamp" target="_blank" rel="noopener">github.com/SwastikChamp</a></p></section>
+</main>
+<button id="cb" class="mono" type="button" aria-expanded="false" aria-controls="cw">Ask about Swastik</button>
+<div id="cw" class="glass" role="dialog" aria-label="Portfolio assistant" hidden>
+<div class="ch"><b>Portfolio assistant</b><button id="cx" type="button" aria-label="Close chat">&times;</button></div>
+<div id="cl" aria-live="polite"></div><div id="cq" class="chips"></div>
+<form id="cf" autocomplete="off"><input id="ci" type="text" placeholder="Ask a question" aria-label="Your question"><button type="submit">Send</button></form></div>
+<footer class="mono">Swastik Soni &middot; e26b07f0623 &middot; NST ADYPU &middot; S&amp;AI course portfolio &middot; try the Konami code</footer>
+
+<script>
+const PRS=[
+{t:"R37-T031",c:"Classification",n:"Confusion matrix, precision and recall: a runnable example",pr:61},
+{t:"R37-T032",c:"Classification",n:"Confusion matrix, precision and recall: boundary cases",pr:62},
+{t:"R37-T033",c:"Clustering",n:"K-Means assignment step with a declared tie rule",pr:63},
+{t:"R37-T034",c:"NLP",n:"Prompt-length preflight with a state trace",pr:68},
+{t:"R37-T035",c:"Clustering",n:"Point assignment behind a callable adapter",pr:112},
+{t:"R37-T036",c:"Introduction",n:"Structural rubric checker with before/after equivalence",pr:69},
+{t:"R37-T037",c:"Classification",n:"Worked confusion matrix with a regression test",pr:70},
+{t:"R37-T038",c:"Regression",n:"MAE and RMSE with invalid-data recovery",pr:71},
+{t:"R37-T039",c:"NLP",n:"Token budget check with a three-budget comparison",pr:72},
+{t:"R37-T040",c:"Introduction",n:"Risk-scenario rubric with three applied questions",pr:73}];
+const REPO="https://github.com/S-AI-Projects/ML-For-Beginners/pull/";
+const INFO={
+"R37-T031":{f:"4-Classification/1-Introduction",o:"A stated zero-denominator policy for precision and recall"},
+"R37-T032":{f:"4-Classification/3-Classifiers-2",o:"Boundary cases: a stated zero-denominator policy for precision and recall"},
+"R37-T033":{f:"5-Clustering/2-K-Means",o:"Comparing two approaches: direct code against a hand-made expected table"},
+"R37-T034":{f:"6-NLP/5-Hotel-Reviews-2",o:"Invariant and state trace for a token budget"},
+"R37-T035":{f:"5-Clustering/1-Visualize",o:"Offline adapter: a callable interface with a local mock"},
+"R37-T036":{f:"1-Introduction/4-techniques-of-ML",o:"Baseline, then a refactor proven equivalent"},
+"R37-T037":{f:"4-Classification/1-Introduction",o:"Worked example executed as a regression test"},
+"R37-T038":{f:"2-Regression/2-Data",o:"Invalid data handled, then recovery on the next valid input"},
+"R37-T039":{f:"6-NLP/1-Introduction-to-NLP",o:"Evaluation experiment: three token budgets compared"},
+"R37-T040":{f:"1-Introduction/4-techniques-of-ML",o:"Three applied questions, each with an executable check"}};
+const inf=(p,k)=>(INFO[p.t]||{})[k]||"to add";
+const linked=PRS.filter(p=>p.pr).length;
+const $=s=>document.querySelector(s), reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// PR cards
+$("#grid").innerHTML=PRS.map(p=>`<article class="glass card rv" data-c="${p.c}"><span class="id mono">${p.t}</span><h3>${p.n}</h3><div class="meta mono"><span class="cat">${p.c}</span>${p.pr?`<a class="pr" target="_blank" rel="noopener" href="${REPO+p.pr}">PR #${p.pr}</a>`:`<span class="pend">PR link to add</span>`}</div><details class="dt"><summary>Task details</summary><dl class="mono"><dt>Focus</dt><dd>${inf(p,"o")}</dd><dt>Lesson folder</dt><dd>${inf(p,"f")}</dd><dt>Branch</dt><dd>student/e26b07f0623/${p.t}</dd><dt>Evidence</dt><dd>work/${p.t}/ in the pull request</dd><dt>Check</dt><dd><code>python3 -m unittest discover -s ${inf(p,"f")}/applied-labs/${p.t.toLowerCase()} -p "test_*.py"</code></dd></dl></details></article>`).join("");
+$("#cnt").textContent=`${linked} of ${PRS.length} pull request links added`;
+const cats=["All",...new Set(PRS.map(p=>p.c))];
+$("#flt").innerHTML=cats.map((c,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-f="${c}">${c}</button>`).join("");
+$("#flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#flt button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".card").forEach(c=>{c.style.display=(b.dataset.f==="All"||c.dataset.c===b.dataset.f)?"":"none"})};
+
+// bootloader
+const lines=["BOOT: Initializing developer OS...","LOAD: profile SwastikChamp / e26b07f0623","LINK: S-AI-Projects/ML-For-Beginners",`SYNC: ${linked} of ${PRS.length} PR links loaded`,"READY."];
+let pct=0,li=0,done=false;const bl=$("#bl"),pb=$("#pb"),pc=$("#pc");
+function finish(){if(done)return;done=true;$("#boot").classList.add("off");start()}
+function tick(){if(done)return;pct=Math.min(100,pct+(reduce?25:2));pb.style.width=pct+"%";pc.textContent=pct+"%";
+ const want=Math.floor(pct/100*lines.length);while(li<want){bl.textContent+=lines[li++]+"\n"}
+ if(pct>=100){bl.textContent=lines.join("\n");setTimeout(finish,400)}else setTimeout(tick,reduce?80:45)}
+$("#sk").onclick=finish;tick();
+
+// start page effects once
+function start(){
+ // typed tagline
+ const msg="First-year developer | learning open source | Python, ML basics & testing";let i=0;const ty=$("#ty");
+ (function t(){ty.textContent=msg.slice(0,i++);if(i<=msg.length)setTimeout(t,reduce?0:34)})();
+ // terminal replay
+ const cmds=[["git checkout -b student/e26b07f0623/R37-T0xx",""],["python3 -m unittest discover -s ... -p \"test_*.py\"","Ran tests ... OK"],["git push -u myfork student/e26b07f0623/R37-T0xx",""],["gh pr create --repo S-AI-Projects/ML-For-Beginners","PR opened for review"]];
+ const term=$("#term");let ci=0;
+ (function run(){if(ci>=cmds.length)return;const c=cmds[ci++];term.innerHTML+=`<div><b>$</b> ${c[0]}</div>${c[1]?`<div><u>${c[1]}</u></div>`:""}`;setTimeout(run,reduce?0:900)})();
+ // progress bar + reveals
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+ setTimeout(()=>$("#bar").style.width=(linked/PRS.length*100)+"%",300);
+ document.querySelectorAll("[data-n]").forEach(el=>{const n=el.dataset.n==="linked"?linked:+el.dataset.n;let v=0;const s=Math.max(1,Math.ceil(n/20));const t=setInterval(()=>{v=Math.min(n,v+s);el.textContent=v;if(v>=n)clearInterval(t)},reduce?0:50)});
+ addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;$("#sp").style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+ const K=[38,38,40,40,37,39,37,39,66,65];let k=0;
+ addEventListener("keydown",e=>{k=e.keyCode===K[k]?k+1:0;if(k===K.length){k=0;document.documentElement.style.setProperty("--cy","#00FF66");document.querySelector("footer").textContent="Console unlocked. Accent switched to neon green."}});
+ // card tilt (only reacts to the pointer)
+ if(!reduce)document.querySelectorAll(".card").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});c.addEventListener("pointerleave",()=>c.style.transform="")});
+}
+
+// particle constellation
+(function(){const cv=$("#fx"),cx=cv.getContext("2d");let W,H,P=[],m={x:-999,y:-999},dpr=Math.min(devicePixelRatio||1,2);
+ function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.min(90,Math.floor(W*H/16000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,c:Math.random()<.8?"0,229,255":"168,85,247"}))}
+ addEventListener("resize",size);addEventListener("pointermove",e=>{m.x=e.clientX;m.y=e.clientY});addEventListener("pointerleave",()=>{m.x=m.y=-999});size();
+ function draw(){cx.clearRect(0,0,W,H);
+  for(const p of P){const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<130&&d>0){const f=(130-d)/130;p.vx+=dx/d*f*.5;p.vy+=dy/d*f*.5}
+   p.vx*=.98;p.vy*=.98;p.vx+=(Math.random()-.5)*.02;p.vy+=(Math.random()-.5)*.02;p.x+=p.vx;p.y+=p.vy;
+   if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   cx.beginPath();cx.fillStyle=`rgba(${p.c},.8)`;cx.shadowBlur=8;cx.shadowColor=`rgb(${p.c})`;cx.arc(p.x,p.y,1.6,0,6.3);cx.fill()}
+  cx.shadowBlur=0;
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle=`rgba(112,165,255,${(1-d/120)*.35})`;cx.lineWidth=.6;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  if(!reduce)requestAnimationFrame(draw)}
+ draw()})();
+
+// portfolio assistant: answers only from this page's content (no AI service, no network)
+(function(){
+ const lk=PRS.filter(p=>p.pr);
+ const E=[
+ {q:"Who is Swastik Soni?",k:["who","about","introduce","swastik","soni","background","student"],a:()=>"Swastik Soni is a first-year student at Newton School of Technology (NST ADYPU), ID e26b07f0623, GitHub: SwastikChamp. For the S&AI course, Swastik extended lessons in the open-source ML-For-Beginners course with small, tested Python examples, each sent as its own pull request."},
+ {q:"What has Swastik built?",k:["built","build","project","made","lab","tasks","created"],a:()=>"Ten S&AI tasks (R37-T031 to R37-T040). They are small Python labs on topics like confusion matrices, K-Means assignment, token budgets, MAE and RMSE, and a risk-scenario rubric checker. Each has code, tests and a README, and its own pull request."},
+ {q:"Which tools and skills?",k:["skill","tool","tech","stack","language","python","git","know"],a:()=>"Python 3 and unittest for code and tests. Git branches, forks, pull requests, the GitHub CLI, the terminal and VS Code for workflow. Markdown for documentation."},
+ {q:"Where are the pull requests?",k:["pull","pr","prs","link","repo","contribution","where"],a:()=>lk.length?`${lk.length} of ${PRS.length} are linked on this page: `+lk.map(p=>`<a target="_blank" rel="noopener" href="${REPO+p.pr}">${p.t} (#${p.pr})</a>`).join(", ")+(lk.length<PRS.length?". The rest are still being added.":"."):"No pull request links have been added yet."},
+ {q:"How does Swastik work?",k:["workflow","process","approach","method","how"],a:()=>"Read the task and lesson, make a branch per task, write code, tests and a README, save evidence from a passing and a deliberately failing run, then push to a fork and open a pull request."},
+ {q:"What went wrong, and what was learned?",k:["learn","reflect","mistake","wrong","challenge","403","difficult","problem"],a:()=>"A first push to the organisation repo was refused with a 403, which led to the fork-and-pull-request route. Cache files and a stray edit showed up in the working tree, so Swastik now checks git status and adds files by name. One task was started on another task\u2019s branch, so each task now gets its own branch."},
+ {q:"How are the labs tested?",k:["test","testing","quality","unittest","bug","verify"],a:()=>"Each lab covers normal, boundary and invalid cases, and includes one deliberately wrong expectation to prove that the tests can fail."},
+ {q:"How can I contact Swastik?",k:["contact","email","reach","hire","linkedin","connect","github","profile"],a:()=>`GitHub is the contact listed here: <a target="_blank" rel="noopener" href="https://github.com/SwastikChamp">github.com/SwastikChamp</a>. No other contact details are on this page.`}
+ ];
+ const cl=$("#cl"),cw=$("#cw"),cb=$("#cb"),ci=$("#ci");
+ function say(t,who,html){const d=document.createElement("div");d.className="m "+who;if(html)d.innerHTML=t;else d.textContent=t;cl.appendChild(d);cl.scrollTop=cl.scrollHeight}
+ function ask(text){say(text,"u");const s=text.toLowerCase();let best=null,sc=0;for(const e of E){const n=e.k.filter(w=>s.includes(w)).length+(s===e.q.toLowerCase()?9:0);if(n>sc){sc=n;best=e}}
+  say(best?best.a():"I can only answer from what is on this page. Try one of the suggested questions.","b",true)}
+ $("#cq").innerHTML=E.slice(0,6).map(e=>`<button type="button" class="chip">${e.q}</button>`).join("");
+ $("#cq").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent)};
+ $("#cf").onsubmit=e=>{e.preventDefault();const v=ci.value.trim();if(v){ask(v);ci.value=""}};
+ function toggle(o){cw.hidden=!o;cb.setAttribute("aria-expanded",o);if(o){if(!cl.children.length)say("Hi, I can answer questions about this portfolio. Pick one below or type your own.","b");ci.focus()}else cb.focus()}
+ cb.onclick=()=>toggle(cw.hidden);$("#cx").onclick=()=>toggle(false);
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&!cw.hidden)toggle(false)});
+})();
+</script>
+</body>
+</html>
