@@ -43,18 +43,18 @@ PR URL pattern: `https://github.com/S-AI-Projects/ML-For-Beginners/pull/<number>
 **Verify before final submission:** open #63 and #112 and confirm each shows the owner's T033 / T035 branch.
 
 ## 4. How the page is built
-Single file `index.html` with inline CSS and JS. Only external resource: Google Fonts (Chakra Petch, JetBrains Mono) with system-font fallbacks.
+Single file `index.html` with inline CSS and JS. Only external resource: Google Fonts (Instrument Serif, Space Grotesk, IBM Plex Mono, Pixelify Sans) with system-font fallbacks.
 
 Data lives in JS near the top of the script:
 - `PRS` array: `{t: task id, c: category, n: title, pr: number|null}`. A `null` shows "PR link to add".
-- `INFO` object keyed by task id: `{f: lesson folder, o: focus}`. Feeds the "Task details" dropdown on each card.
+- `INFO` object keyed by task id: `{f: lesson folder, o: focus}`. Feeds the "Task details" dropdown on each card and the VHS tape deck preview.
 - Chatbot answers: array `E` inside the "portfolio assistant" IIFE. Each entry has `q` (suggested question), `k` (keywords), `a()` (answer as a string).
-- Derived values: `linked` (count of PRs with a number) drives the stats strip, progress bar, boot text and chatbot answer.
+- Derived values: `linked` (count of PRs with a number) drives the stats strip, progress bar, loader text and chatbot answer.
 
-Features: boot sequence with Skip, canvas particle constellation that repels the pointer, glassmorphism cards, stats counters, category filter on PR cards, scroll progress bar, Konami-code easter egg, rule-based chatbot (no AI service, no network), Japanese kanji watermarks, reveal-on-scroll, card tilt.
+Features: CRT monitor shell with scanlines and slow roll bar, VHS segmented boot loader with Skip/Escape, persistent broadcast HUD header (timecode + active section) and footer (IST clock + B&W mode switch), 3D flippable VHS profile sleeve, interactive PR tape deck with arrow-key navigation, category filter on PR cards, scroll progress bar, Konami-code phosphor-green easter egg, rule-based chatbot (no AI service, no network), reveal-on-scroll.
 
 ## 5. Design tokens
-Background #08090C, surface #111318 / #161922, text #FFFFFF, secondary text #A1A1AA, accents cyan #00E5FF, blue #70A5FF, green #00FF66, purple #A855F7, borders rgba(255,255,255,.1). Dark-only design. Fonts: Chakra Petch (body and headings), JetBrains Mono (labels and code).
+Bezel `#050505`, screen `#111111`, surface `#171717` / `#1E1E1D`, ink `#ECE9E1` / `#FCF8EF`, muted `rgba(236,233,225,.58)`, broadcast red accent `#FF3131`, borders `rgba(236,233,225,.16)`. Fonts: Instrument Serif (display), Space Grotesk (body), IBM Plex Mono (HUD/labels/code), Pixelify Sans (pixel metadata).
 
 ## 6. Rules for any change
 - **No fabrication.** Do not add skills, hours, ratings, employers, projects, quotes or contact details the owner has not given. Prefer saying less.
